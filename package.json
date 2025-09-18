@@ -1,0 +1,105 @@
+{
+  "name": "text-case-converter",
+  "displayName": "文本格式转换器",
+  "description": "将选中文本在驼峰、蛇形、大写、小写等格式间转换",
+  "version": "0.0.1",
+  "publisher": "your-publisher-name",
+  "author": {
+    "name": "不爱说话g"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-username/text-case-converter.git"
+  },
+  "keywords": [
+    "text",
+    "case",
+    "converter",
+    "camelCase",
+    "snake_case",
+    "kebab-case",
+    "format"
+  ],
+  "engines": {
+    "vscode": "^1.74.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "textCaseConverter.toCamelCase",
+        "title": "转换为驼峰格式 (camelCase)"
+      },
+      {
+        "command": "textCaseConverter.toPascalCase", 
+        "title": "转换为帕斯卡格式 (PascalCase)"
+      },
+      {
+        "command": "textCaseConverter.toSnakeCase",
+        "title": "转换为蛇形格式 (snake_case)"
+      },
+      {
+        "command": "textCaseConverter.toKebabCase",
+        "title": "转换为短横线格式 (kebab-case)"
+      },
+      {
+        "command": "textCaseConverter.toUpperCase",
+        "title": "转换为大写 (UPPERCASE)"
+      },
+      {
+        "command": "textCaseConverter.toLowerCase",
+        "title": "转换为小写 (lowercase)"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "submenu": "textCaseConverter.submenu",
+          "when": "editorHasSelection",
+          "group": "1_modification"
+        }
+      ],
+      "textCaseConverter.submenu": [
+        {
+          "command": "textCaseConverter.toCamelCase"
+        },
+        {
+          "command": "textCaseConverter.toPascalCase"
+        },
+        {
+          "command": "textCaseConverter.toSnakeCase"
+        },
+        {
+          "command": "textCaseConverter.toKebabCase"
+        },
+        {
+          "command": "textCaseConverter.toUpperCase"
+        },
+        {
+          "command": "textCaseConverter.toLowerCase"
+        }
+      ]
+    },
+    "submenus": [
+      {
+        "id": "textCaseConverter.submenu",
+        "label": "文本格式转换"
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.74.0",
+    "@types/node": "16.x",
+    "typescript": "^4.9.4"
+  }
+}
